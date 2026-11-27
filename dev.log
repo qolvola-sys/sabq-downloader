@@ -1,0 +1,9 @@
+   ▲ Next.js 15.2.0
+   - Local:        http://localhost:57937
+   - Network:      http://192.168.56.1:57937
+
+ ✓ Starting...
+ ✓ Ready in 2.8s
+ ○ Compiling / ...
+ ✓ Compiled / in 5.5s (763 modules)
+ GET / 200 in 6046ms

@@ -8,16 +8,8 @@ import { DownloadItemComponent } from "@/components/download-item";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardHeader, CardTitle, CardDescription } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
-import {
-  Download,
-  Globe,
-  Trash2,
-  Film,
-  Music,
-  ArrowRight,
-  CheckCircle,
-  Rocket,
-} from "lucide-react";
+import { Input } from "@/components/ui/input";
+import { Download, Globe, Trash2, Film, Music, ArrowRight, CheckCircle, Rocket } from "lucide-react";
 import { cn } from "@/lib/utils";
 
 const MAX_URLS = 10;
@@ -82,12 +74,17 @@ export default function HomePage() {
 
   return (
     <div className="min-h-screen bg-background">
-      <header className="border-b border-border">
+      {/* Hero Section */}
+      <header className="border-b border-border/50">
         <div className="max-w-7xl mx-auto px-4 py-6">
           <div className="flex flex-col md:flex-row md:items-center md:justify-between gap-4">
             <div className="flex items-center gap-3">
-              <div className="w-10 h-10 rounded-xl bg-primary flex items-center justify-center text-white font-bold text-xl">
-                س
+              <div className="w-10 h-10 rounded-xl bg-primary/10 flex items-center justify-center text-primary flex-shrink-0">
+                <svg className="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={2} strokeLinecap="round" strokeLinejoin="round">
+                  <rect x="3" y="11" width="18" height="11" rx="2" ry="2"></rect>
+                  <path d="M7 11V7a5 5 0 0 1 10 0v4"></path>
+                  <circle cx="12" cy="12" r="3"></circle>
+                </svg>
               </div>
               <div>
                 <h1 className="text-2xl font-bold tracking-tight">سبق داونلوادر</h1>
@@ -98,13 +95,11 @@ export default function HomePage() {
             </div>
 
             <div className="flex items-center gap-4">
-              <Badge variant="secondary">
-                <Globe className="w-4 h-4 mr-1" />
-                موقع عام مجاني للجميع
+              <Badge className="inline-flex items-center rounded-full border px-2.5 py-0.5 text-xs font-medium gap-1 bg-primary/10 text-primary">
+                <Globe className="w-4 h-4 mr-1" /> موقع عام مجاني للجميع
               </Badge>
-              <Badge variant="default">
-                <Rocket className="w-4 h-4 mr-1" />
-                سرعة فائقة
+              <Badge className="inline-flex items-center rounded-full border px-2.5 py-0.5 text-xs font-medium gap-1 bg-secondary/10 text-secondary">
+                <Rocket className="w-4 h-4 mr-1" /> سرعة فائقة
               </Badge>
             </div>
           </div>
@@ -113,16 +108,14 @@ export default function HomePage() {
 
       <main className="max-w-7xl mx-auto px-4 py-8">
         <div className="grid lg:grid-cols-12 gap-8">
+          {/* Left Panel - URL Input */}
           <div className="lg:col-span-4 space-y-6">
-            <Card>
-              <CardHeader>
+            <Card className="p-4 rounded-xl border border-border/50 bg-white/80 backdrop-blur-md hover:shadow-lg transition-all hover:translate-y-1">
+              <CardHeader className="pb-3 border-b border-border/50">
                 <CardTitle className="flex items-center gap-2">
-                  <Download className="w-5 h-5" />
-                  إدخال الروابط
+                  <Download className="w-5 h-5" /> إدخال الروابط
                 </CardTitle>
-                <CardDescription>
-                  أضف روابط الفيديوهات التي تريد تحميلها. يمكنك إضافة حتى {MAX_URLS} روابط في مرة واحدة.
-                </CardDescription>
+                <CardDescription>أضف روابط الفيديوهات التي تريد تحميلها. يمكنك إضافة حتى {MAX_URLS} روابط في مرة واحدة.</CardDescription>
               </CardHeader>
               <CardContent className="py-0">
                 <UrlInput
@@ -134,8 +127,8 @@ export default function HomePage() {
               </CardContent>
             </Card>
 
-            <Card>
-              <CardHeader>
+            <Card className="p-4 rounded-xl border border-border/50 bg-white/80 backdrop-blur-md">
+              <CardHeader className="pb-3 border-b border-border/50">
                 <CardTitle>إعدادات التحميل</CardTitle>
               </CardHeader>
               <CardContent className="py-0 space-y-4">
@@ -148,8 +141,7 @@ export default function HomePage() {
                       onClick={() => setFormat("mp4")}
                       className="flex-1"
                     >
-                      <Film className="w-4 h-4 mr-2" />
-                      فيديو
+                      <Film className="w-4 h-4 mr-2" /> فيديو
                     </Button>
                     <Button
                       variant={format === "mp3" ? "default" : "outline"}
@@ -157,8 +149,7 @@ export default function HomePage() {
                       onClick={() => setFormat("mp3")}
                       className="flex-1"
                     >
-                      <Music className="w-4 h-4 mr-2" />
-                      صوت فقط
+                      <Music className="w-4 h-4 mr-2" /> صوت فقط
                     </Button>
                   </div>
                 </div>
@@ -185,36 +176,31 @@ export default function HomePage() {
                     disabled={urls.length === 0 || isProcessing}
                     className="w-full py-3"
                   >
-                    <ArrowRight className="w-4 h-4 mr-2" />
-                    بدء التحميل
+                    <ArrowRight className="w-4 h-4 mr-2" /> بدء التحميل
                   </Button>
                 </div>
               </CardContent>
             </Card>
           </div>
 
+          {/* Right Panel - Downloads List */}
           <div className="lg:col-span-8 space-y-6">
             <div className="flex items-center justify-between">
               <h2 className="text-xl font-semibold">قائمة التحميلات</h2>
               {completedItems.length > 0 && (
-                <Button variant="outline" size="sm" onClick={clearCompleted}>
-                  <Trash2 className="w-3 h-3 mr-1" />
-                  مسح المكتمل
+                <Button variant="outline" size="sm">
+                  <Trash2 className="w-3 h-3 mr-1" /> مسح المكتمل
                 </Button>
               )}
             </div>
 
             {items.length === 0 ? (
-              <Card className="flex flex-col items-center justify-center py-12">
-                <CardContent>
-                  <div className="w-16 h-16 rounded-full bg-muted flex items-center justify-center mb-4">
-                    <Download className="w-8 h-8 text-muted-foreground" />
-                  </div>
-                  <h3 className="text-lg font-medium">لا توجد تحميلات بعد</h3>
-                  <p className="text-muted-foreground text-sm">
-                    أضف روابط الفيديوهات وابدأ التحميل
-                  </p>
-                </CardContent>
+              <Card className="flex flex-col items-center justify-center py-12 bg-white/80 rounded-xl border border-border/50 backdrop-blur-md">
+                <div className="w-16 h-16 rounded-full bg-primary/10 flex items-center justify-center mx-auto mb-4">
+                  <Download className="w-8 h-8 text-primary" />
+                </div>
+                <h3 className="text-lg font-medium text-foreground">لا توجد تحميلات بعد</h3>
+                <p className="text-muted-foreground text-sm">أضف روابط الفيديوهات وابدأ التحميل</p>
               </Card>
             ) : (
               <div className="space-y-3 max-h-[600px] overflow-y-auto pr-2">
@@ -234,11 +220,11 @@ export default function HomePage() {
         </div>
       </main>
 
-      <footer className="border-t border-border bg-muted/50">
+      <footer className="border-t border-border/50 bg-white/80">
         <div className="max-w-7xl mx-auto px-4 py-6">
           <div className="flex flex-col md:flex-row md:items-center md:justify-between gap-4 text-sm text-muted-foreground">
-            <p> سبق داونلوادر - موقع عام مجاني للجميع</p>
-            <p> يدعم يوتيوب، تيك توك، فيسبوك، إنستغرام، تويتر والمزيد</p>
+            <p>سبق داونلوادر - موقع عام مجاني للجميع</p>
+            <p>يدعم يوتيوب، تيك توك، فيسبوك، إنستغرام، تويتر والمزيد</p>
           </div>
         </div>
       </footer>

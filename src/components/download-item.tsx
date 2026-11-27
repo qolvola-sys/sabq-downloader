@@ -30,11 +30,11 @@ interface DownloadItemProps {
 }
 
 const STATUS_CONFIG: Record<string, { badge: string; icon: React.ReactNode; color: string }> = {
-  pending: { badge: "bg-blue-50 text-blue-700 border-blue-200", icon: <Clock className="w-4 h-4" />, color: "text-blue-600" },
-  downloading: { badge: "bg-purple-50 text-purple-700 border-purple-200", icon: <Loader2 className="w-4 h-4 animate-spin" />, color: "text-purple-600" },
-  completed: { badge: "bg-green-50 text-green-700 border-green-200", icon: <CheckCircle className="w-4 h-4" />, color: "text-green-600" },
-  error: { badge: "bg-red-50 text-red-700 border-red-200", icon: <AlertCircle className="w-4 h-4" />, color: "text-red-600" },
-  cancelled: { badge: "bg-gray-50 text-gray-700 border-gray-200", icon: <Play className="w-4 h-4" />, color: "text-gray-600" },
+  pending: { badge: "bg-primary/10 text-primary border-primary/20", icon: <Clock className="w-4 h-4" />, color: "text-primary" },
+  downloading: { badge: "bg-primary/10 text-primary border-primary/20", icon: <Loader2 className="w-4 h-4 animate-spin" />, color: "text-primary" },
+  completed: { badge: "bg-success/10 text-success border-success/20", icon: <CheckCircle className="w-4 h-4" />, color: "text-success" },
+  error: { badge: "bg-error/10 text-error border-error/20", icon: <AlertCircle className="w-4 h-4" />, color: "text-error" },
+  cancelled: { badge: "bg-muted/10 text-muted border-muted/20", icon: <Play className="w-4 h-4" />, color: "text-muted" },
 };
 
 export function DownloadItemComponent({
@@ -74,14 +74,14 @@ export function DownloadItemComponent({
   return (
     <Card
       className={cn(
-        "transition-all hover:shadow-md border-2",
-        item.status === "completed" ? "border-green-200" : "border-input"
+        "transition-all hover:shadow-lg border-2",
+        item.status === "completed" ? "border-success/20" : "border-border"
       )}
     >
-      <CardHeader className="pb-3">
+      <CardHeader className="pb-3 px-2 border-b border-border/50">
         <div className="flex flex-col sm:flex-row sm:items-start sm:justify-between gap-3">
           <div className="flex items-start gap-3 flex-1 min-w-0">
-            <div className="flex items-center justify-center w-12 h-12 rounded-lg bg-muted flex-shrink-0">
+            <div className="flex items-center justify-center w-12 h-12 rounded-lg bg-primary/5 flex-shrink-0">
               {mediaIcon}
             </div>
             <div className="flex flex-col min-w-0">
@@ -93,18 +93,17 @@ export function DownloadItemComponent({
               )}
             </div>
           </div>
-          <Badge variant={item.status === "completed" ? "success" : "default" as any}>
+          <Badge className="soft-badge">
             {statusConfig.icon} {item.status}
           </Badge>
         </div>
       </CardHeader>
 
-      <CardContent className="pt-3">
+      <CardContent className="pt-3 pt-2">
         {isVideo && (
-          <div className="mb-4 p-3 rounded-lg bg-muted/50 border border-border/50">
+          <div className="mb-4 p-3 rounded-lg bg-primary/5 border border-primary/10">
             <div className="flex items-center gap-2 mb-2">
-              <Scissors className="w-4 h-4 text-muted-foreground" />
-              <span className="text-sm font-medium">تحديد جزء من الفيديو (تقطيع)</span>
+              <Scissors className="w-4 h-4 text-primary" /> <span className="text-sm font-medium">تحديد جزء من الفيديو (تقطيع)</span>
             </div>
             <div className="grid grid-cols-2 gap-3">
               <div className="flex flex-col gap-1">
@@ -114,7 +113,7 @@ export function DownloadItemComponent({
                   value={trimStart}
                   onChange={(e) => setTrimStart(e.target.value)}
                   placeholder="00:00"
-                  className="text-xs rounded border border-input px-2 py-1 focus:outline-none focus:ring-1 focus:ring-primary"
+                  className="text-xs rounded border border-primary/20 px-2 py-1 focus:outline-none focus:ring-2 focus:ring-primary focus:ring-offset-0 disabled:opacity-50 disabled:pointer-events-none"
                 />
               </div>
               <div className="flex flex-col gap-1">
@@ -124,16 +123,16 @@ export function DownloadItemComponent({
                   value={trimEnd}
                   onChange={(e) => setTrimEnd(e.target.value)}
                   placeholder="النهاية"
-                  className="text-xs rounded border border-input px-2 py-1 focus:outline-none focus:ring-1 focus:ring-primary"
+                  className="text-xs rounded border border-primary/20 px-2 py-1 focus:outline-none focus:ring-2 focus:ring-primary focus:ring-offset-0 disabled:opacity-50 disabled:pointer-events-none"
                 />
               </div>
             </div>
-            <div className="mt-2 flex justify-end gap-2">
+            <div className="mt-3 flex justify-end gap-2">
               <Button
                 variant="outline"
                 size="sm"
                 onClick={() => setIsTrimming(false)}
-                className="text-xs"
+                className="text-xs px-2 py-0.5"
               >
                 إلغاء
               </Button>
@@ -141,7 +140,7 @@ export function DownloadItemComponent({
                 size="sm"
                 onClick={handleSaveTrim}
                 disabled={!trimStart || !trimEnd}
-                className="text-xs"
+                className="text-xs px-2 py-0.5"
               >
                 تطبيق التقطيع
               </Button>
@@ -154,7 +153,7 @@ export function DownloadItemComponent({
             <span className="text-xs font-medium">{item.status}</span>
             {item.progress > 0 && <span className="text-xs">{item.progress}%</span>}
           </div>
-          <Progress value={item.progress} className="h-2" />
+          <Progress value={item.progress} className="h-1.5 rounded" />
           {item.speed && (
             <span className="text-xs text-muted-foreground">{item.speed} • {item.eta || ""}</span>
           )}
@@ -166,10 +165,9 @@ export function DownloadItemComponent({
               onClick={handleDownload}
               variant="default"
               size="sm"
-              className="flex-1 min-w-[120px]"
+              className="flex-1 min-w-[120px] button-ripple"
             >
-              <Download className="w-4 h-4 mr-2" />
-              تحميل الملف
+              <Download className="w-4 h-4 mr-2" /> تحميل الملف
             </Button>
           )}
           {item.status === "error" && (
@@ -177,7 +175,7 @@ export function DownloadItemComponent({
               variant="outline"
               size="sm"
               onClick={() => onRetry(item.id)}
-              className="flex-1 min-w-[120px]"
+              className="flex-1 min-w-[120px] button-ripple"
             >
               إعادة المحاولة
             </Button>
@@ -187,10 +185,9 @@ export function DownloadItemComponent({
               variant="outline"
               size="sm"
               onClick={() => setIsTrimming(true)}
-              className="flex-1 min-w-[120px]"
+              className="flex-1 min-w-[120px] button-ripple"
             >
-              <Scissors className="w-3 h-3 mr-1" />
-              تقطيع
+              <Scissors className="w-3 h-3 mr-1" /> تقطيع
             </Button>
           )}
           <Button

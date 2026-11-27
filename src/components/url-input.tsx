@@ -48,7 +48,7 @@ export function UrlInput({ onAddUrl, urls, setUrls, maxUrls }: UrlInputProps) {
           disabled={urls.length >= maxUrls || !newUrl.trim()}
           className="rtl:text-right"
         >
-          <ArrowRight className="w-4 h-4" />
+          <ArrowRight className="w-4 h-4" /> إضافة
         </Button>
       </div>
 
@@ -58,11 +58,11 @@ export function UrlInput({ onAddUrl, urls, setUrls, maxUrls }: UrlInputProps) {
             <div
               key={index}
               className={cn(
-                "inline-flex items-center gap-2 rounded-lg border border-input bg-muted px-3 py-2 text-sm rtl:text-right",
-                urls.length >= maxUrls ? "opacity-50" : ""
+                "flex items-center gap-2 rounded-lg border border-primary/20 bg-primary/5 px-3 py-2 text-sm text-primary rtl:text-right",
+                urls.length >= maxUrls && "opacity-50"
               )}
             >
-              <span className="truncate max-w-[200px] text-muted-foreground">{url}</span>
+              <span className="truncate max-w-[220px]">{url}</span>
               <Button
                 variant="ghost"
                 size="icon"
@@ -75,14 +75,14 @@ export function UrlInput({ onAddUrl, urls, setUrls, maxUrls }: UrlInputProps) {
             </div>
           ))}
           {urls.length >= maxUrls && (
-            <span className="text-xs text-muted-foreground">
-              reached limit of {maxUrls} links
+            <span className="text-xs text-primary/60">
+              حد الروابط {maxUrls}
             </span>
           )}
         </div>
       )}
 
-      <div className="text-xs text-muted-foreground">
+      <div className="text-xs text-primary/60">
         يمكنك تحميل حتى {maxUrls} روابط في مرة واحدة
       </div>
     </div>
