@@ -1,0 +1,22 @@
+version: "3.8"
+
+services:
+  media-downloader:
+    build: .
+    container_name: media-downloader
+    ports:
+      - "3000:3000"
+    environment:
+      - NODE_ENV=production
+      - PORT=3000
+      - MAX_URLS=10
+      - DEFAULT_QUALITY=1080
+    volumes:
+      - ./downloads:/tmp/sabq-downloads
+    restart: unless-stopped
+    deploy:
+      resources:
+        limits:
+          memory: 2G
+        reservations:
+          memory: 1G

@@ -1,0 +1,59 @@
+   ▲ Next.js 15.2.0
+
+   Creating an optimized production build ...
+Found 3 warnings while optimizing generated CSS:
+
+Issue #1:
+[2m│   text-align: right;[22m
+[2m│ }[22m
+[2m│[22m html[dir="rtl"] .rtl\\:text-right {
+[2m┆[22m                        [33m[2m^--[22m 'text-right' is not recognized as a valid pseudo-class. Did you mean '::text-right' (pseudo-element) or is this a typo?[39m
+[2m┆[22m
+[2m│   text-align: right;[22m
+[2m│ }[22m
+
+Issue #2:
+[2m│   text-align: right;[22m
+[2m│ }[22m
+[2m│[22m html[dir="rtl"] .rtl\\:text-left {
+[2m┆[22m                        [33m[2m^--[22m 'text-left' is not recognized as a valid pseudo-class. Did you mean '::text-left' (pseudo-element) or is this a typo?[39m
+[2m┆[22m
+[2m│   text-align: left;[22m
+[2m│ }[22m
+
+Issue #3:
+[2m│   margin-right: 0.5rem;[22m
+[2m│ }[22m
+[2m│[22m / custom scrollbar /
+[2m┆[22m [33m[2m^--[22m Invalid empty selector[39m
+[2m┆[22m
+[2m│ ::-webkit-scrollbar {[22m
+[2m│   width: 8px;[22m
+
+ ✓ Compiled successfully
+   Linting and checking validity of types ...
+   Collecting page data ...
+   Generating static pages (0/8) ...
+   Generating static pages (2/8) 
+   Generating static pages (4/8) 
+   Generating static pages (6/8) 
+ ✓ Generating static pages (8/8)
+   Finalizing page optimization ...
+   Collecting build traces ...
+
+Route (app)                              Size     First Load JS
+┌ ○ /                                    14.8 kB         132 kB
+├ ○ /_not-found                          978 B           118 kB
+├ ƒ /api/download                        144 B           117 kB
+├ ƒ /api/download-file                   144 B           117 kB
+├ ƒ /api/info                            144 B           117 kB
+└ ƒ /api/progress                        144 B           117 kB
++ First Load JS shared by all            117 kB
+  ├ chunks/4bd1b696-c6cba3651bdee83e.js  53 kB
+  ├ chunks/587-0120fe4b93759f04.js       62.3 kB
+  └ other shared chunks (total)          1.95 kB
+
+
+○  (Static)   prerendered as static content
+ƒ  (Dynamic)  server-rendered on demand
+
